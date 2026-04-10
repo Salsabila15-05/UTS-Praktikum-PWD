@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNest — Toko Buku Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER & NAV -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Book<strong>Nest</strong></span>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#produk" class="nav-link">Produk</a></li>
+          <li><a href="#beli" class="nav-link">Beli Buku</a></li>
+          <li><a href="#katalog" class="nav-link">Katalog</a></li>
+        </ul>
+      </nav>
+      <a href="#kontak" class="nav-link">Kontak</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#beli">Beli Buku</a>
+      <a href="#katalog">Katalog</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SOAL 1: BERANDA / HERO -->
+    <section id="beranda" class="hero-section">
+      <div class="hero-bg-deco"></div>
+      <div class="hero-content">
+        <span class="hero-badge">✨ Koleksi Terbaru 2026</span>
+        <h1 class="hero-title">Temukan Dunia<br/><em>Tanpa Batas</em><br/>Lewat Buku</h1>
+        <p class="hero-desc">Ribuan judul buku pilihan — dari fiksi, sains, hingga pengembangan diri. Pengiriman cepat ke seluruh Indonesia.</p>
+        <div class="hero-actions">
+          <a href="#produk" class="btn-primary">Jelajahi Koleksi</a>
+          <a href="#beli" class="btn-outline">Beli Sekarang</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>12.000+</strong><span>Judul Buku</span></div>
+          <div class="stat"><strong>4.8★</strong><span>Rating Toko</span></div>
+          <div class="stat"><strong>50K+</strong><span>Pelanggan</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="book-stack">
+          <div class="book b1">📖</div>
+          <div class="book b2">📕</div>
+          <div class="book b3">📗</div>
+          <div class="book b4">📘</div>
+          <div class="floating-tag t1">Bestseller!</div>
+          <div class="floating-tag t2">Diskon 30%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOAL 2: KARTU PRODUK FLEXBOX -->
+    <section id="produk" class="products-section">
+      <div class="section-header">
+        <span class="section-label">Koleksi Pilihan</span>
+        <h2 class="section-title">Buku <em>Terpopuler</em></h2>
+      </div>
+      <div class="cards-flex">
+
+        <article class="product-card">
+          <div class="card-badge">Bestseller</div>
+          <div class="card-cover" style="background: linear-gradient(135deg,#e8a87c,#e96c30);">
+            <img src="assets/Buku1.jpeg" alt="Lautan Bercerita">
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Fiksi</span>
+            <h3 class="card-title">Lautan Bercerita</h3>
+            <p class="card-author">oleh Leila S. Chudori</p>
+            <div class="card-rating">★★★★★ <span>(548)</span></div>
+            <div class="card-footer">
+              <span class="card-price">Rp 115.000</span>
+              <button class="btn-cart" onclick="addToCart('Lautan Bercerita', 115000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card featured">
+          <div class="card-badge hot">🔥 Hot</div>
+          <div class="card-cover" style="background: linear-gradient(135deg,#667eea,#764ba2);">
+            <img src="assets/Buku2.jpeg" alt="The Shallows">
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Teknologi</span>
+            <h3 class="card-title">The Shallows</h3>
+            <p class="card-author">oleh Nicholas Carr</p>
+            <div class="card-rating">★★★★☆ <span>()</span></div>
+            <div class="card-footer">
+              <span class="card-price">Rp 145.000</span>
+              <button class="btn-cart" onclick="addToCart('The Shallows', 145000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="card-badge new">Baru</div>
+          <div class="card-cover" style="background: linear-gradient(135deg,#56ab2f,#a8e063);">
+            <img src="assets/Buku3.jpeg" alt="Atomic Habits">
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Self-Help</span>
+            <h3 class="card-title">Filosofi Teras</h3>
+            <p class="card-author">oleh Henry Manampiring</p>
+            <div class="card-rating">★★★★★ <span>(312)</span></div>
+            <div class="card-footer">
+              <span class="card-price">Rp 113.000</span>
+              <button class="btn-cart" onclick="addToCart('Filosofi Teras', 113000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="card-badge">Klasik</div>
+          <div class="card-cover" style="background: linear-gradient(135deg,#f7971e,#ffd200);">
+            <img src="assets/Buku4.jpeg" alt="Bumi Manusia"> 
+            <span class="card-emoji">📜</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Sains</span>
+            <h3 class="card-title">Wabah dan Pandemi</h3>
+            <p class="card-author">oleh Meera Senthilingham</p>
+            <div class="card-rating">★★★★★ <span>(267)</span></div>
+            <div class="card-footer">
+              <span class="card-price">Rp 85.000</span>
+              <button class="btn-cart" onclick="addToCart('Wabah dan Pandemi', 85000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SOAL 3: FORM PEMBELIAN BUKU -->
+    <section id="beli" class="form-section">
+      <div class="form-wrapper">
+        <div class="form-info">
+          <span class="section-label">Pembelian</span>
+          <h2 class="section-title">Beli <em>Buku</em> Sekarang</h2>
+          <p>Isi form berikut untuk melakukan pemesanan.</p>
+          <div class="form-guarantee">
+            <div class="guarantee-item">🔒 Transaksi Aman</div>
+            <div class="guarantee-item">🚚 Gratis Ongkir &gt; Rp 200rb</div>
+            <div class="guarantee-item">↩️ Garansi Retur 7 Hari</div>
+          </div>
+        </div>
+
+        <div class="form-container">
+          <form id="formBeli" novalidate>
+
+            <div class="form-group">
+              <label for="namaLengkap">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="namaLengkap" name="namaLengkap"
+                placeholder="Masukkan nama lengkap Anda"
+                minlength="3" required />
+              <span class="error-msg" id="err-nama"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailPembeli">Alamat Email <span class="req">*</span></label>
+              <input type="email" id="emailPembeli" name="emailPembeli"
+                placeholder="contoh@email.com" required />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="noTelp">Nomor Telepon <span class="req">*</span></label>
+              <input type="number" id="noTelp" name="noTelp"
+                placeholder="08xxxxxxxxxx" min="1" required />
+              <span class="error-msg" id="err-telp"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="judulBuku">Pilih Kategori Buku <span class="req">*</span></label>
+              <select id="judulBuku" name="judulBuku" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="fiksi">Fiksi</option>
+                <option value="nonfiksi">Non-Fiksi</option>
+                <option value="teknologi">Teknologi</option>
+                <option value="selfhelp">Self-Help</option>
+                <option value="sains">Sains</option>
+                <option value="sejarah">Sejarah</option>
+              </select>
+              <span class="error-msg" id="err-kategori"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="hargaBuku">Harga Buku (Rp) <span class="req">*</span></label>
+              <input type="number" id="hargaBuku" name="hargaBuku"
+                placeholder="Masukkan harga dalam Rupiah" min="1" required />
+              <span class="error-msg" id="err-harga"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Metode Pengiriman <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="pengiriman" value="reguler" required />
+                  Reguler (3-5 hari)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="pengiriman" value="express" />
+                  Express (1-2 hari)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="pengiriman" value="same-day" />
+                  Same Day
+                </label>
+              </div>
+              <span class="error-msg" id="err-pengiriman"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Layanan Tambahan</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="layanan" value="gift-wrap" />
+                  Bungkus Kado (+Rp 10.000)
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="layanan" value="insurance" />
+                  Asuransi Pengiriman (+Rp 5.000)
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="layanan" value="newsletter" />
+                  Berlangganan Newsletter
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="passwordAkun">Password Akun <span class="req">*</span></label>
+              <input type="password" id="passwordAkun" name="passwordAkun"
+                placeholder="Min. 8 karakter" minlength="8" required />
+              <span class="error-msg" id="err-pass"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnSubmit">
+              🛒 Beli Sekarang
+            </button>
+
+          </form>
+          <div id="successMsg" class="success-msg" style="display:none;">
+            🎉 Pemesanan berhasil! Terima kasih telah berbelanja di BookNest.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOAL 5: KATALOG DINAMIS DOM -->
+    <section id="katalog" class="katalog-section">
+      <div class="section-header">
+        <span class="section-label">Kelola Buku</span>
+        <h2 class="section-title">Katalog <em>Dinamis</em></h2>
+      </div>
+
+      <div class="katalog-add-form">
+        <h3>➕ Tambah Buku Baru</h3>
+        <div class="add-form-grid">
+          <div class="form-group">
+            <label for="addJudul">Judul Buku</label>
+            <input type="text" id="addJudul" placeholder="Judul buku..." />
+            <span class="error-msg" id="err-addJudul"></span>
+          </div>
+          <div class="form-group">
+            <label for="addPenulis">Penulis</label>
+            <input type="text" id="addPenulis" placeholder="Nama penulis..." />
+            <span class="error-msg" id="err-addPenulis"></span>
+          </div>
+          <div class="form-group">
+            <label for="addKategori">Kategori</label>
+            <select id="addKategori">
+              <option value="Fiksi">Fiksi</option>
+              <option value="Non-Fiksi">Non-Fiksi</option>
+              <option value="Teknologi">Teknologi</option>
+              <option value="Self-Help">Self-Help</option>
+              <option value="Sains">Sains</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="addHarga">Harga (Rp)</label>
+            <input type="number" id="addHarga" placeholder="Harga..." min="1" />
+            <span class="error-msg" id="err-addHarga"></span>
+          </div>
+        </div>
+        <button class="btn-add" onclick="tambahBuku()">➕ Tambah ke Katalog</button>
+      </div>
+
+      <div id="katalogGrid" class="katalog-grid"></div>
+      <p id="emptyKatalog" class="empty-msg" style="display:none;">
+        📭 Belum ada buku di katalog. Silakan tambahkan!
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="kontak">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">📚 Book<strong>Nest</strong></span>
+        <p>Temukan dunia dalam setiap halaman</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#beli">Beli Buku</a>
+        <a href="#katalog">Katalog</a>
+      </div>
+      <div class="footer-links">
+        <h4>Kontak</h4>
+        <a href="#">info@booknest.id</a>
+        <a href="#">0812-3456-7890</a>
+        <a href="#">Medan, Sumatera Utara</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BookNest. All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Cart Toast -->
+  <div id="cartToast" class="cart-toast">🛒 Buku ditambahkan ke keranjang!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
